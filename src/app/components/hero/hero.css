@@ -1,0 +1,40 @@
+.hero-section {
+  width: 90%;
+  margin: 0 auto;
+  min-height: 70vh;
+  display: grid;
+  grid-template-columns: 38% 60%;
+  align-items: center;
+  justify-items: center;
+  gap: 3rem;
+}
+
+.hero-section h1 {
+  color: var(--secondary-color);
+  font-size: var(--hero-text);
+  font-weight: 600;
+}
+
+.hero-section small {
+  color: var(--secondary-color);
+  font-size: var(--small-text);
+  font-weight: normal;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 90%;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+}
+
+.hero-section .buttons {
+  margin: 15px 0 0;
+  display: flex;
+  gap: 2.5rem;
+}

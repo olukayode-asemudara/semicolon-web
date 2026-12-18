@@ -1,0 +1,32 @@
+.logo-box {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.logo-img {
+  width: auto;
+  height: 35px;
+}
+
+.nav-section {
+  height: 10vh;
+  width: 100vw;
+  position: fixed;
+  background: var(--white);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 auto;
+  width: 90%;
+  height: 100%;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}

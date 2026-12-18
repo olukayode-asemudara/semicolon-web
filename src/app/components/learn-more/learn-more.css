@@ -1,0 +1,29 @@
+.learn-more {
+  background: var(--light-blue);
+  padding: 5% 5% 3%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.learn-more-imgs {
+  display: grid;
+  width: 70%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.biro-blue {
+  color: var(--biro-blue);
+}
+
+.learn-field {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  gap: 1rem;
+}

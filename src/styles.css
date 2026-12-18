@@ -1,1 +1,82 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
+:root {
+  --primary-color: #ff2e2e;
+  --secondary-color: #38516d;
+  --white: #ffffff;
+  --black: #000000;
+  --light-blue: #f2f9ff;
+  --biro-blue: #008eef;
+  --custard: #fff2c7;
+  --section-padding: 5% 5% 3%;
+  --border-radius: 10px;
+  --hero-text: 47px;
+  --sub-text: 35px;
+  --sub-title: 25px;
+  --small-text: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+  transition: all 0.8s ease-in-out;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+a {
+  color: var(--black);
+}
+
+.outline-button {
+  background-color: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  padding: 0.8rem 1.3rem;
+  border-radius: 14px;
+  font-weight: 500;
+  font-size: var(--small-text);
+}
+
+.button {
+  background-color: transparent;
+  color: var(--black);
+  padding: 0.8rem 1.3rem;
+  border-radius: 14px;
+  font-weight: 500;
+  font-size: var(--small-text);
+}
+
+.main-button {
+  background-color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  color: var(--white);
+  padding: 0.8rem 1.3rem;
+  border-radius: 14px;
+  font-weight: 500;
+  font-size: var(--small-text);
+}
+
+.learn-btn {
+  background: var(--biro-blue);
+  border: none;
+  color: var(--white);
+}
+
+.title {
+  font-size: var(--sub-text);
+  color: var(--secondary-color);
+  font-weight: 600;
+}
+
+.sub-text {
+  font-size: var(--small-text);
+}

@@ -1,0 +1,21 @@
+.footer-menu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 95%;
+  margin: 0 auto;
+  padding: var(--section-padding);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-links p {
+  color: var(--biro-blue);
+}
+
+.footer-link {
+  margin-bottom: 1.5rem;
+}

@@ -1,0 +1,32 @@
+.what-we-do {
+  width: 80%;
+  margin: 100px auto;
+}
+
+.colored {
+  color: var(--primary-color);
+}
+
+.boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 10px;
+}
+
+.boxes .hero {
+  font-size: var(--hero-text);
+}
+
+.box {
+  background: var(--primary-color);
+  height: auto;
+  width: auto;
+  padding: 40px;
+  border-radius: 15px;
+  color: var(--white);
+}
+
+.box p {
+  font-size: var(--small-text);
+}

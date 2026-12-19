@@ -7,14 +7,18 @@
 
     <!-- navigation links -->
     <ul class="nav-links">
-      <li><a class="link" href="#/individuals">Individuals</a></li>
-      <li><a class="link" href="#/businesses">Businesses</a></li>
-      <li><a class="link" href="#/about-us">About us</a></li>
-      <li><a class="link" href="#/careers">Careers</a></li>
-      <li><a class="link" href="#/our-impact">Impact</a></li>
+      <li class="link" *ngFor="let link of links">
+        <a [routerLink]="link.url">{{ link.name }}</a>
+      </li>
 
       <!-- join talent-pool button -->
-      <app-button buttonClass="outline-button" text="join talent pool" href="#apply.semicolon.africa" />
+      <li class="link">
+        <app-button
+          buttonClass="outline-button"
+          text="join talent pool"
+          href="#apply.semicolon.africa"
+        />
+      </li>
     </ul>
   </nav>
 </section>

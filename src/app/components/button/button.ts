@@ -6,7 +6,8 @@ import { Component, Input } from '@angular/core';
   styleUrl: './button.css',
   templateUrl: './button.html',
 })
-export class Button {  @Input() text = 'button text';
+export class Button {
+  @Input() text = 'button text';
   @Input() buttonClass = '';
   @Input() href = '#';
 }

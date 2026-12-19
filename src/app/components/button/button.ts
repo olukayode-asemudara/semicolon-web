@@ -8,5 +8,5 @@ import { Component, Input } from '@angular/core';
 })
 export class Button {  @Input() text = 'button text';
   @Input() buttonClass = '';
-  @Input() href = '';
+  @Input() href = '#';
 }

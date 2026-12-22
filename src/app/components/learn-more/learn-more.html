@@ -2,9 +2,7 @@
 <section class="learn-more">
   <img class="learn_img" src="/images/enum.svg" alt="enum logo" />
   <div class="learn-more-imgs">
-    <img src="/images/hire.svg" alt="virtual meeting" />
-    <img src="/images/learn.svg" alt="remote-work" />
-    <img src="/images/train.svg" alt="board meetings" />
+    <img *ngFor="let image of enumImages" [src]="image.imageUrl" [alt]="image.imageAlt" />
   </div>
 
   <div class="learn-field">
@@ -15,6 +13,10 @@
       virtual training, and monetise your training program in one place.
     </p>
 
-    <app-button buttonClass="button learn-btn" text="Learn More" href="#/learn-more-about-enum-verse" />
+    <app-button
+      buttonClass="button learn-btn"
+      text="Learn More"
+      href="#/learn-more-about-enum-verse"
+    />
   </div>
 </section>

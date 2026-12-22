@@ -1,1 +1,5 @@
-<a [class]="buttonClass" [href]="href">{{ text }}</a>
+@if (href) {
+  <a [class]="buttonClass" [href]="href">{{ text }}</a>
+} @else {
+  <button type="button" [class]="buttonClass" (click)="pressed.emit()">{{ text }}</button>
+}

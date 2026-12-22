@@ -16,9 +16,13 @@
         <app-button
           buttonClass="outline-button"
           text="join talent pool"
-          href="#apply.semicolon.africa"
+          (pressed)="showTalentPool = true"
         />
       </li>
     </ul>
   </nav>
+
+  @if (showTalentPool) {
+    <app-talent-pool-modal (closed)="showTalentPool = false" />
+  }
 </section>

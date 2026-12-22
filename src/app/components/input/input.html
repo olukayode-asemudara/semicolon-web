@@ -1,0 +1,12 @@
+<div class="field">
+  @if (label) {
+    <label>{{ label }}</label>
+  }
+  <input
+    #field
+    [type]="inputType"
+    [placeholder]="inputPlaceholder"
+    [value]="inputValue"
+    (input)="write(field.value)"
+  />
+</div>

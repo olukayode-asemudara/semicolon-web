@@ -1,0 +1,38 @@
+<div class="backdrop" (click)="close()">
+  <div class="dialog" (click)="$event.stopPropagation()">
+    <header class="dialog-head">
+      <p class="title">Join the Talent Pool</p>
+      <button class="close" type="button" (click)="close()">&times;</button>
+    </header>
+
+    <p class="sub-text">
+      Tell us a bit about yourself and we'll reach out when a fitting role opens up.
+    </p>
+
+    <form class="talent-form" (submit)="submit($event)">
+      <app-input label="First name" inputPlaceholder="Ada" [(inputValue)]="firstName" />
+      <app-input label="Last name" inputPlaceholder="Lovelace" [(inputValue)]="lastName" />
+      <app-input
+        label="Email address"
+        inputType="email"
+        inputPlaceholder="ada@example.com"
+        [(inputValue)]="email"
+      />
+      <app-input
+        label="Phone number"
+        inputType="tel"
+        inputPlaceholder="0801 234 5678"
+        [(inputValue)]="phone"
+      />
+
+      <div class="actions">
+        <app-button buttonClass="button" text="Cancel" (pressed)="close()" />
+        <app-button
+          buttonClass="main-button"
+          text="Submit application"
+          (pressed)="submitFromButton()"
+        />
+      </div>
+    </form>
+  </div>
+</div>

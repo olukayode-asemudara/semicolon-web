@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -9,5 +9,6 @@ import { Component, Input } from '@angular/core';
 export class Button {
   @Input() text = 'button text';
   @Input() buttonClass = '';
-  @Input() href = '#';
+  @Input() href = '';
+  @Output() pressed = new EventEmitter<void>();
 }

@@ -1,0 +1,25 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-size: var(--small-text);
+  font-weight: 500;
+  color: var(--secondary-color);
+  text-align: left;
+}
+
+.field input {
+  outline: none;
+  border: 1px solid #cfd8e3;
+  border-radius: 15px;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  width: 100%;
+}
+
+.field input:focus {
+  border-color: var(--biro-blue);
+}

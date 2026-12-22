@@ -7,4 +7,6 @@ import { Button } from '../button/button';
   styleUrl: './hero.css',
   templateUrl: './hero.html',
 })
-export class Hero {}
+export class Hero {
+  heroImageUrl = '/images/hero-gif.gif';
+}

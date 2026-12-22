@@ -1,118 +1,77 @@
-# Semicolon Web — Static Landing Page (Angular 22)
+# semicolon-web
 
-A static, multi-section landing page for **Semicolon Africa**, rebuilt with Angular 22 as a learning exercise. This was my first Angular project: the goal was to understand how an Angular workspace is scaffolded, how its folder structure is organised, and how components are generated and registered.
+A rebuild of the Semicolon Africa landing page in Angular 22. This is my first Angular project. I'd already built the same page once without a framework, so I copied the sections over one by one and focused on learning the Angular workflow: how the CLI scaffolds a workspace, how components are generated and registered, and how templates bind to component data.
 
-> **Note:** This is a learning project. The page content and design were adapted from an earlier non-Angular version of the same site that I built previously, and copied over section by section in order to focus on learning the Angular workflow itself (scaffolding, component generation, component registration, and styling conventions).
+## Sections
 
-## What the page contains
+The page is a stack of standalone components composed in `src/app/app.html`:
 
-The landing page is composed of standalone components rendered in `src/app/app.html`:
+- `app-header` — navigation bar
+- `app-hero` — headline, tagline, CTAs, and a hero animation
+- `app-what-we-do` — two cards, one for individuals and one for businesses
+- `app-learn-more` — promo section for Enum (learn, hire & train platform)
+- `app-global-brands` — grid of partner and client logos
+- `app-testimonial` — customer testimonial card
+- `app-newsletter` — sign-up form (name, email, subscribe)
+- `app-footer-menu` — footer link columns
+- `app-socials` — social icons and brand imagery
+- `app-footer` — copyright bar
 
-| Component | Section |
-| --- | --- |
-| `app-header` | Site header / navigation bar |
-| `app-hero` | Hero banner with headline, tagline and CTAs, plus a hero animation |
-| `app-what-we-do` | Two-card overview of services for individuals and businesses |
-| `app-learn-more` | Promo section for Enum (learn, hire & train platform) |
-| `app-global-brands` | Grid of partner and client brand logos |
-| `app-testimonial` | Customer testimonial card |
-| `app-newsletter` | Newsletter sign-up form (name, email, subscribe button) |
-| `app-footer-menu` | Footer link columns (businesses, individuals, about, contact) |
-| `app-socials` | Social media icons and brand imagery |
-| `app-footer` | Copyright bar |
+## Stack
 
-## Tech stack
+- Angular 22, standalone components
+- TypeScript ~6.0
+- Plain CSS: component-scoped stylesheets plus global custom properties in `src/styles.css`
+- Vitest for unit tests, Prettier for formatting
 
-- [Angular 22](https://angular.dev/) (standalone components, signals-ready)
-- [TypeScript](https://www.typescriptlang.org/) ~6.0
-- Plain CSS (component-scoped stylesheets + global CSS custom properties in `src/styles.css`)
-- [Vitest](https://vitest.dev/) for unit tests
-- [Prettier](https://prettier.io/) for formatting
-
-## Project structure
+## Layout
 
 ```
 semicolon-web/
-├── angular.json               # Angular CLI workspace configuration
+├── angular.json               # CLI workspace config
 ├── package.json
 ├── public/
 │   ├── favicon.ico
-│   └── images/                # All static assets (brand logos, icons, hero gif)
+│   └── images/                # logos, icons, hero gif
 └── src/
-    ├── index.html             # App shell HTML
-    ├── main.ts                # Bootstrap entry point
-    ├── styles.css             # Global styles, CSS variables, button classes
+    ├── index.html             # app shell
+    ├── main.ts                 # bootstrap entry
+    ├── styles.css             # global styles and CSS variables
     └── app/
-        ├── app.ts             # Root component (registers all child components)
-        ├── app.html           # Root template composing the page sections
-        ├── app.css            # Root component styles
-        ├── app.config.ts      # Application providers (router, error listeners)
-        ├── app.routes.ts       # Route table (currently empty — single page)
-        ├── app.spec.ts        # Root component unit test
-        └── components/        # One folder per page section
-            ├── header/        # header.ts / .html / .css / .spec.ts
-            ├── hero/
-            ├── what-we-do/
-            ├── learn-more/
-            ├── global-brands/
-            ├── testimonial/
-            ├── newsletter/
-            ├── footer-menu/
-            ├── socials/
-            └── footer/
+        ├── app.ts             # root component, registers the section components
+        ├── app.html           # composes the page sections
+        ├── app.css
+        ├── app.config.ts      # providers (router, error listeners)
+        ├── app.routes.ts      # route table, still empty
+        ├── app.spec.ts
+        └── components/        # one folder per page section (header, hero, ...)
 ```
 
-## Getting started
-
-### Prerequisites
-
-- Node.js (an LTS release; Angular 22 requires Node 20.19+ or 22.12+)
-- npm
-
-### Install and run
+## Running it
 
 ```bash
-# install dependencies
 npm install
-
-# start the dev server
-npm start        # or: ng serve
+npm start        # dev server on http://localhost:4200/
 ```
-
-Open `http://localhost:4200/` in your browser. The app reloads automatically when source files change.
-
-### Build for production
 
 ```bash
-npm run build    # or: ng build
+npm run build    # production build to dist/
+npm test         # unit tests with Vitest
 ```
 
-Build artifacts are written to `dist/`.
+## What I've learnt so far
 
-### Run unit tests
+- Scaffolding with `ng new` and what each generated file is actually for.
+- Generating components with `ng generate component <name>`; each one gets its own folder with `.ts`, `.html`, `.css`, and `.spec.ts` files.
+- Registering standalone components by importing them into the parent's `imports` array and dropping their selectors into the parent template.
+- Component-scoped styles versus global ones, and keeping the design consistent with `:root` variables in `src/styles.css`.
+- Serving static assets from `public/` with absolute paths like `/images/hero-gif.gif`.
+- Loops in templates with `*ngFor`: the header nav renders its items from a `links` array on the component class instead of hard-coding them in the HTML.
+- Property binding with `[routerLink]="link.url"`, importing `RouterLink` into the component, and adding `provideRouter([])` to unit tests that render anything router-bound.
 
-```bash
-npm test         # or: ng test
-```
+## Still to do
 
-Runs the unit tests with Vitest.
-
-## Key concepts practised in this project
-
-- **Scaffolding an Angular workspace** with the Angular CLI (`ng new`) and understanding what each generated file does.
-- **Generating components** with `ng generate component <name>` — each component gets its own folder with `.ts`, `.html`, `.css`, and `.spec.ts` files.
-- **Registering standalone components** by importing them into the parent component's `imports` array (`src/app/app.ts`) and placing their selectors (`<app-hero />`, etc.) in the parent template.
-- **Component-scoped styling** versus global styles, using CSS custom properties (`:root` variables in `src/styles.css`) for a consistent design system.
-- **Serving static assets** from `public/` and referencing them with absolute paths (e.g. `/images/hero-gif.gif`).
-
-## Possible next steps
-
-- Convert anchor placeholders into real routes with the Angular Router (`app.routes.ts`).
-- Wire the newsletter form up with Angular Forms (`ReactiveFormsModule`) and validation.
-- Break the large brand-logo grid into a data-driven `@for` loop.
-- Add e2e tests.
-
-## Additional resources
-
-- [Angular documentation](https://angular.dev/)
-- [Angular CLI overview and command reference](https://angular.dev/tools/cli)
+- Add real routes in `app.routes.ts`; the header links point at paths like `/individuals` that don't exist yet.
+- Wire the newsletter form up with reactive forms and validation.
+- Replace the hard-coded brand grid with a loop over a logos array.
+- e2e tests.

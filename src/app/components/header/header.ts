@@ -1,15 +1,18 @@
 import { NgFor } from '@angular/common';
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Button } from '../button/button';
 
 @Component({
-  imports: [NgFor, RouterLink, Button],
+  imports: [NgFor, RouterLink, Button, RouterLinkActive],
   selector: 'app-header',
   styleUrl: './header.css',
   templateUrl: './header.html',
 })
 export class Header {
+  logoUrl = '/images/logo.svg';
+  logoAlt = 'logo-image';
+
   links = [
     {
       name: 'Individuals',

@@ -1,32 +1,6 @@
 <section class="brands">
   <p class="title">Global Brands that trust <span class="colored">Us</span></p>
   <div class="brand-logos">
-    <img src="/images/britishcouncil.svg" alt="" />
-    <img src="/images/airtel.svg" alt="" />
-    <img src="/images/branch.svg" />
-    <img src="/images/cowrywise.svg" />
-    <img src="/images/eatngo.svg" />
-    <img src="/images/fcmb.svg" />
-    <img src="/images/flutterwave.svg" />
-    <img src="/images/fsi.svg" />
-    <img src="/images/henley.svg" />
-    <img src="/images/huawei.svg" />
-    <img src="/images/ihs.svg" />
-    <img src="/images/interswitch.svg" />
-    <img src="/images/kpmg.svg" />
-    <img src="/images/karaabo.png" />
-    <img src="/images/lagosbusiness.svg" />
-    <img src="/images/learnspace.svg" />
-    <img src="/images/liberty.svg" />
-    <img src="/images/moniepoint.svg" />
-    <img src="/images/mutual.svg" />
-    <img src="/images/prudential.svg" />
-    <img src="/images/stanbic.svg" />
-    <img src="/images/sterling.svg" />
-    <img src="/images/uba.svg" />
-    <img src="/images/un.svg" />
-    <img src="/images/union.svg" />
-    <img src="/images/wellpass.svg" />
-    <img src="/images/wema.svg" />
+    <img *ngFor="let brand of brandLogos" [src]="brand.brandImageUrl" [alt]="brand.brandAlt" />
   </div>
 </section>

@@ -22,7 +22,7 @@
   box-sizing: border-box;
   text-decoration: none;
   list-style: none;
-  transition: all 0.8s ease-in-out;
+  transition: all 0.3s ease-in-out;
   scroll-behavior: smooth;
 }
 
